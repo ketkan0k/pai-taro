@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ไผ่ทาโร่ - Pai Taro Reading</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background: #0a0a1a;
+            color: #e0e0ff;
+            overflow-x: hidden;
+        }
+
+        /* ===== PARTICLES ===== */
+        #particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            0% { opacity: 0; transform: translateY(100vh) scale(0); }
+            10% { opacity: 1; }
+            90% { opacity: 0.8; }
+            100% { opacity: 0; transform: translateY(-10vh) scale(1); }
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: rgba(10, 10, 26, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(74, 158, 255, 0.2);
+            padding: 15px 0;
+        }
+        nav ul {
+            list-style: none; display: flex; justify-content: center; gap: 40px;
+        }
+        nav a {
+            color: #8ba4ff; text-decoration: none; font-size: 1.1rem;
+            transition: all 0.3s; position: relative;
+        }
+        nav a:hover { color: #4a9eff; text-shadow: 0 0 15px rgba(74, 158, 255, 0.5); }
+        nav a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0;
+            width: 0; height: 2px; background: #4a9eff;
+            transition: width 0.3s;
+        }
+        nav a:hover::after { width: 100%; }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center;
+            position: relative; z-index: 1;
+            background: radial-gradient(ellipse at center, #1a1a4e 0%, #0a0a1a 70%);
+        }
+        .hero-moon {
+            width: 120px; height: 120px; border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fffde7, #ffd54f, #ffb300);
+            box-shadow: 0 0 40px rgba(255, 213, 79, 0.4), 0 0 80px rgba(255, 213, 79, 0.2);
+            margin-bottom: 30px;
+            animation: moonGlow 3s ease-in-out infinite alternate;
+            position: relative;
+        }
+        .hero-moon::before {
+            content: ''; position: absolute; top: 15px; right: 10px;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: rgba(0,0,0,0.15);
+        }
+        @keyframes moonGlow {
+            from { box-shadow: 0 0 40px rgba(255, 213, 79, 0.4), 0 0 80px rgba(255, 213, 79, 0.2); }
+            to { box-shadow: 0 0 60px rgba(255, 213, 79, 0.6), 0 0 120px rgba(255, 213, 79, 0.3); }
+        }
+        .hero h1 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 4rem; color: #fff;
+            text-shadow: 0 0 30px rgba(74, 158, 255, 0.5), 0 0 60px rgba(139, 92, 246, 0.3);
+            margin-bottom: 10px;
+        }
+        .hero .subtitle {
+            font-size: 1.5rem; color: #8ba4ff; margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        .hero .tagline {
+            font-size: 1.1rem; color: #a0a0cc; margin-bottom: 40px;
+            max-width: 500px;
+        }
+        .hero-stars {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+        }
+        .star {
+            position: absolute; color: #fff; animation: twinkle 2s ease-in-out infinite alternate;
+        }
+        @keyframes twinkle {
+            from { opacity: 0.3; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1.2); }
+        }
+        .cta-btn {
+            padding: 15px 40px; border: 2px solid #4a9eff; background: transparent;
+            color: #4a9eff; font-size: 1.2rem; cursor: pointer; border-radius: 50px;
+            transition: all 0.4s; text-decoration: none; font-family: 'Sarabun', sans-serif;
+        }
+        .cta-btn:hover {
+            background: #4a9eff; color: #0a0a1a;
+            box-shadow: 0 0 30px rgba(74, 158, 255, 0.5);
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 2.5rem; text-align: center; margin-bottom: 15px;
+            background: linear-gradient(135deg, #4a9eff, #8b5cf6);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-subtitle {
+            text-align: center; color: #8ba4ff; margin-bottom: 50px; font-size: 1.1rem;
+        }
+
+        /* ===== TAROT SECTION ===== */
+        .tarot-section {
+            min-height: 100vh; padding: 100px 20px;
+            background: linear-gradient(180deg, #0a0a1a, #0d0d2b, #0a0a1a);
+            position: relative; z-index: 1;
+        }
+        .cards-container {
+            display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+            max-width: 900px; margin: 0 auto 40px;
+        }
+        .tarot-card {
+            width: 140px; height: 250px; perspective: 800px; cursor: pointer;
+        }
+        .card-inner {
+            width: 100%; height: 100%; position: relative;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        .tarot-card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; border-radius: 12px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .card-front {
+            background: linear-gradient(135deg, #1a1a4e, #2a1a5e);
+            border: 2px solid #4a9eff;
+            box-shadow: 0 0 15px rgba(74, 158, 255, 0.3);
+            animation: cardGlow 2s ease-in-out infinite alternate;
+            overflow: hidden;
+        }
+        /* Outer border frame */
+        .card-front::before {
+            content: ''; position: absolute; inset: 8px;
+            border: 1px solid rgba(74, 158, 255, 0.3); border-radius: 8px;
+        }
+        /* Corner decorations */
+        .card-front::after {
+            content: '';
+            position: absolute; inset: 14px;
+            background:
+                /* top-left corner star */
+                radial-gradient(circle at 0% 0%, #4a9eff 1px, transparent 1px),
+                radial-gradient(circle at 3% 3%, #8b5cf6 0.5px, transparent 0.5px),
+                /* top-right corner star */
+                radial-gradient(circle at 100% 0%, #4a9eff 1px, transparent 1px),
+                radial-gradient(circle at 97% 3%, #8b5cf6 0.5px, transparent 0.5px),
+                /* bottom-left corner star */
+                radial-gradient(circle at 0% 100%, #4a9eff 1px, transparent 1px),
+                radial-gradient(circle at 3% 97%, #8b5cf6 0.5px, transparent 0.5px),
+                /* bottom-right corner star */
+                radial-gradient(circle at 100% 100%, #4a9eff 1px, transparent 1px),
+                radial-gradient(circle at 97% 97%, #8b5cf6 0.5px, transparent 0.5px);
+            pointer-events: none;
+        }
+        /* Center mystical design container */
+        .card-front .card-pattern {
+            width: 70px; height: 70px; position: relative;
+            display: flex; align-items: center; justify-content: center;
+        }
+        /* Outer circle */
+        .card-front .card-pattern::before {
+            content: ''; position: absolute; inset: 0;
+            border: 1.5px solid rgba(74, 158, 255, 0.5);
+            border-radius: 50%;
+            animation: rotateCircle 12s linear infinite;
+        }
+        /* Inner diamond */
+        .card-front .card-pattern::after {
+            content: ''; position: absolute;
+            width: 36px; height: 36px;
+            border: 1.5px solid rgba(139, 92, 246, 0.6);
+            transform: rotate(45deg);
+            animation: rotateCircle 12s linear infinite reverse;
+        }
+        @keyframes rotateCircle {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        /* Center star SVG */
+        .card-front .card-star {
+            position: relative; z-index: 2;
+            width: 28px; height: 28px;
+        }
+        /* Top & bottom small stars */
+        .card-front .card-deco-top,
+        .card-front .card-deco-bottom {
+            font-size: 0.6rem; color: #4a9eff; letter-spacing: 4px;
+            opacity: 0.7;
+        }
+        .card-front .card-deco-top { margin-bottom: 6px; }
+        .card-front .card-deco-bottom { margin-top: 6px; }
+        .card-front .card-label {
+            font-size: 0.7rem; color: #8ba4ff; margin-top: 12px; letter-spacing: 3px;
+            font-family: 'Cinzel Decorative', cursive;
+        }
+        /* Vertical lines on sides */
+        .card-side-line {
+            position: absolute; width: 1px; height: 50%;
+            background: linear-gradient(to bottom, transparent, rgba(74, 158, 255, 0.3), transparent);
+        }
+        .card-side-line.left { left: 18px; top: 25%; }
+        .card-side-line.right { right: 18px; top: 25%; }
+        @keyframes cardGlow {
+            from { box-shadow: 0 0 15px rgba(74, 158, 255, 0.3); }
+            to { box-shadow: 0 0 25px rgba(139, 92, 246, 0.5), 0 0 40px rgba(74, 158, 255, 0.2); }
+        }
+        .card-back {
+            background: linear-gradient(135deg, #0d0d2b, #1a0a3e);
+            border: 2px solid #8b5cf6;
+            transform: rotateY(180deg);
+            padding: 8px 8px 10px; text-align: center;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+        }
+        .card-back .card-img {
+            width: 100px; height: 140px; border-radius: 6px;
+            background-image: url('Pic_Tarot.jpg');
+            background-size: 400% 300%; /* 4 cols x 3 rows */
+            margin-bottom: 6px; border: 1px solid rgba(139, 92, 246, 0.4);
+            flex-shrink: 0;
+        }
+        .card-back .card-name {
+            font-size: 0.85rem; font-weight: 700; color: #c4b5fd; margin-bottom: 6px;
+        }
+        .card-back .card-meaning {
+            font-size: 0.75rem; color: #a0a0cc; line-height: 1.4;
+        }
+        .tarot-card:hover .card-inner { transform: translateY(-8px); }
+        .tarot-card.flipped:hover .card-inner { transform: rotateY(180deg) translateY(-8px); }
+
+        .shuffle-btn {
+            display: block; margin: 0 auto; padding: 12px 35px;
+            background: linear-gradient(135deg, #4a9eff, #8b5cf6);
+            border: none; color: #fff; font-size: 1.1rem; cursor: pointer;
+            border-radius: 50px; transition: all 0.3s;
+            font-family: 'Sarabun', sans-serif;
+        }
+        .shuffle-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(74, 158, 255, 0.5);
+        }
+
+        /* ===== BOOKING SECTION ===== */
+        .booking-section {
+            min-height: 100vh; padding: 100px 20px;
+            background: linear-gradient(180deg, #0a0a1a, #0f0f30, #0a0a1a);
+            position: relative; z-index: 1;
+        }
+        .booking-form {
+            max-width: 550px; margin: 0 auto;
+            background: rgba(26, 26, 78, 0.5);
+            border: 1px solid rgba(74, 158, 255, 0.2);
+            border-radius: 20px; padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block; margin-bottom: 6px; color: #8ba4ff; font-weight: 600;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 12px 15px;
+            background: rgba(10, 10, 26, 0.8);
+            border: 1px solid rgba(74, 158, 255, 0.3);
+            border-radius: 10px; color: #e0e0ff; font-size: 1rem;
+            font-family: 'Sarabun', sans-serif;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none; border-color: #4a9eff;
+            box-shadow: 0 0 10px rgba(74, 158, 255, 0.2);
+        }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .submit-btn {
+            width: 100%; padding: 14px;
+            background: linear-gradient(135deg, #4a9eff, #8b5cf6);
+            border: none; color: #fff; font-size: 1.15rem;
+            border-radius: 50px; cursor: pointer; transition: all 0.3s;
+            font-family: 'Sarabun', sans-serif; font-weight: 600;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 25px rgba(74, 158, 255, 0.4);
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0; z-index: 200;
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px);
+            align-items: center; justify-content: center;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: linear-gradient(135deg, #1a1a4e, #0d0d2b);
+            border: 1px solid rgba(74, 158, 255, 0.3);
+            border-radius: 20px; padding: 40px; max-width: 450px; width: 90%;
+            text-align: center; animation: modalPop 0.4s ease;
+        }
+        @keyframes modalPop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal .modal-icon { font-size: 4rem; margin-bottom: 15px; }
+        .modal h3 { font-size: 1.5rem; color: #4a9eff; margin-bottom: 10px; }
+        .modal p { color: #a0a0cc; margin-bottom: 8px; line-height: 1.6; }
+        .modal .email-notice {
+            background: rgba(74, 158, 255, 0.1); border: 1px solid rgba(74, 158, 255, 0.3);
+            border-radius: 10px; padding: 12px; margin: 15px 0;
+            color: #8ba4ff; font-size: 0.9rem;
+        }
+        .modal-close {
+            margin-top: 20px; padding: 10px 30px;
+            background: #4a9eff; border: none; color: #0a0a1a;
+            border-radius: 50px; cursor: pointer; font-size: 1rem;
+            font-family: 'Sarabun', sans-serif; font-weight: 600;
+            transition: all 0.3s;
+        }
+        .modal-close:hover { background: #8b5cf6; color: #fff; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center; padding: 30px; color: #555;
+            border-top: 1px solid rgba(74, 158, 255, 0.1);
+            position: relative; z-index: 1;
+        }
+
+        /* ===== ANIME DECORATIONS ===== */
+        .deco-sparkle {
+            position: absolute; pointer-events: none; font-size: 1.5rem;
+            animation: sparkleFloat 4s ease-in-out infinite;
+        }
+        @keyframes sparkleFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero .subtitle { font-size: 1.1rem; }
+            nav ul { gap: 20px; font-size: 0.9rem; }
+            .tarot-card { width: 110px; height: 200px; }
+            .cards-container { gap: 10px; }
+            .section-title { font-size: 1.8rem; }
+            .booking-form { padding: 25px; }
+            .card-back .card-img { width: 80px; height: 112px; }
+            .card-back .card-name { font-size: 0.7rem; }
+            .card-back .card-meaning { font-size: 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Particles Background -->
+<div id="particles"></div>
+
+<!-- Navigation -->
+<nav>
+    <ul>
+        <li><a href="#hero">หน้าแรก</a></li>
+        <li><a href="#tarot">เปิดไพ่ทาโร่</a></li>
+        <li><a href="#booking">นัดดูดวง</a></li>
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <div class="hero-stars" id="heroStars"></div>
+    <div class="hero-moon"></div>
+    <h1>ไผ่ทาโร่</h1>
+    <p class="subtitle">PAI TARO READING</p>
+    <p class="tagline">เปิดไพ่ดูดวงชะตา เสริมดวง รับพลังจักรวาล ด้วยไพ่ทาโร่ที่จะพาคุณค้นพบคำตอบในใจ</p>
+    <a href="#tarot" class="cta-btn">เปิดไพ่เลย</a>
+</section>
+
+<!-- Tarot Section -->
+<section class="tarot-section" id="tarot">
+    <h2 class="section-title">Tarot Reading</h2>
+    <p class="section-subtitle">เลือกไพ่ 1 ใบ เพื่อรับข้อความจากจักรวาล</p>
+
+    <div class="cards-container" id="cardsContainer"></div>
+
+    <button class="shuffle-btn" onclick="shuffleCards()">สับไพ่ใหม่</button>
+</section>
+
+<!-- Booking Section -->
+<section class="booking-section" id="booking">
+    <h2 class="section-title">Booking</h2>
+    <p class="section-subtitle">นัดดูดวงกับไผ่ทาโร่</p>
+
+    <form class="booking-form" id="bookingForm" onsubmit="handleBooking(event)">
+        <div class="form-group">
+            <label>ชื่อ - นามสกุล</label>
+            <input type="text" id="fname" placeholder="กรอกชื่อของคุณ" required>
+        </div>
+        <div class="form-group">
+            <label>เบอร์โทรศัพท์</label>
+            <input type="tel" id="phone" placeholder="0xx-xxx-xxxx" required>
+        </div>
+        <div class="form-group">
+            <label>อีเมล</label>
+            <input type="email" id="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+            <label>วันที่ต้องการนัด</label>
+            <input type="date" id="bookDate" required>
+        </div>
+        <div class="form-group">
+            <label>เวลาที่สะดวก</label>
+            <select id="bookTime" required>
+                <option value="">-- เลือกเวลา --</option>
+                <option value="10:00">10:00 น.</option>
+                <option value="11:00">11:00 น.</option>
+                <option value="13:00">13:00 น.</option>
+                <option value="14:00">14:00 น.</option>
+                <option value="15:00">15:00 น.</option>
+                <option value="16:00">16:00 น.</option>
+                <option value="17:00">17:00 น.</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>เรื่องที่อยากถาม (ไม่บังคับ)</label>
+            <textarea id="message" placeholder="เช่น ความรัก การงาน การเงิน สุขภาพ..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">ส่งข้อมูลนัดดูดวง</button>
+    </form>
+</section>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+    <div class="modal">
+        <div class="modal-icon">&#10024;&#127769;</div>
+        <h3>ได้รับข้อมูลเรียบร้อยแล้ว!</h3>
+        <p>ขอบคุณที่สนใจดูดวงกับ <strong>ไผ่ทาโร่</strong></p>
+        <div class="email-notice">
+            &#9993;&#65039; ระบบได้รับข้อมูลของคุณแล้ว<br>
+            จะติดต่อกลับภายใน 24 ชั่วโมง
+        </div>
+        <p id="bookingSummary"></p>
+        <button class="modal-close" onclick="closeModal()">ปิด</button>
+    </div>
+</div>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<!-- Footer -->
+<footer>
+    <p>&#10024; ไผ่ทาโร่ - Pai Taro Reading &#10024;</p>
+    <p style="font-size: 0.85rem; margin-top: 5px;">ดูดวงเพื่อความบันเทิง ไม่ใช่คำแนะนำทางการแพทย์หรือการเงิน</p>
+</footer>
+
+<script>
+// ===== TAROT DATA (12 Zodiac from Pic_Tarot.jpg sprite 4x3) =====
+// Sprite grid: 4 columns x 3 rows — bgPos = "col% row%"
+const tarotDeck = [
+    { name: "Aries",       nameTh: "ราศีเมษ",     bgPos: "0% 0%",     meaning: "พลังแห่งผู้นำ ความกล้าหาญ การเริ่มต้นสิ่งใหม่ด้วยไฟแรง" },
+    { name: "Taurus",      nameTh: "ราศีพฤษภ",    bgPos: "33.33% 0%", meaning: "ความมั่นคง อดทน รักสวยรักงาม ความสุขจากสิ่งเรียบง่าย" },
+    { name: "Gemini",      nameTh: "ราศีเมถุน",    bgPos: "66.66% 0%", meaning: "ความฉลาด การสื่อสาร ความหลากหลาย จิตใจอิสระ" },
+    { name: "Cancer",      nameTh: "ราศีกรกฎ",    bgPos: "100% 0%",   meaning: "ความอ่อนโยน การดูแลเอาใจใส่ สัญชาตญาณแม่นยำ" },
+    { name: "Leo",         nameTh: "ราศีสิงห์",     bgPos: "0% 50%",    meaning: "ความมั่นใจ เสน่ห์ ความเป็นผู้นำ แสงสว่างที่ดึงดูดทุกสายตา" },
+    { name: "Virgo",       nameTh: "ราศีกันย์",     bgPos: "33.33% 50%", meaning: "ความละเอียดรอบคอบ ปัญญา การวิเคราะห์ ความบริสุทธิ์" },
+    { name: "Libra",       nameTh: "ราศีตุลย์",     bgPos: "66.66% 50%", meaning: "ความสมดุล ความยุติธรรม ความงาม ความสัมพันธ์ที่กลมกลืน" },
+    { name: "Scorpio",     nameTh: "ราศีพิจิก",    bgPos: "100% 50%",  meaning: "พลังลึกลับ การเปลี่ยนแปลง ความเข้มข้น สัญชาตญาณที่ทรงพลัง" },
+    { name: "Sagittarius", nameTh: "ราศีธนู",      bgPos: "0% 100%",   meaning: "การผจญภัย เสรีภาพ ปรัชญา มองโลกกว้างไกล" },
+    { name: "Capricorn",   nameTh: "ราศีมังกร",    bgPos: "33.33% 100%", meaning: "ความทะเยอทะยาน ความรับผิดชอบ ความสำเร็จจากความพยายาม" },
+    { name: "Aquarius",    nameTh: "ราศีกุมภ์",     bgPos: "66.66% 100%", meaning: "ความคิดสร้างสรรค์ นวัตกรรม อิสรภาพ จิตวิญญาณมนุษยธรรม" },
+    { name: "Pisces",      nameTh: "ราศีมีน",      bgPos: "100% 100%", meaning: "จินตนาการ ความเมตตา สัญชาตญาณ ความฝันที่เป็นจริง" }
+];
+
+let currentCards = [];
+
+// ===== INIT CARDS =====
+function shuffleCards() {
+    const container = document.getElementById('cardsContainer');
+    container.innerHTML = '';
+    const shuffled = [...tarotDeck].sort(() => Math.random() - 0.5);
+    currentCards = shuffled.slice(0, 5);
+
+    currentCards.forEach((card, i) => {
+        const el = document.createElement('div');
+        el.className = 'tarot-card';
+        el.style.animationDelay = `${i * 0.1}s`;
+        el.innerHTML = `
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-side-line left"></div>
+                    <div class="card-side-line right"></div>
+                    <div class="card-deco-top">&#10037; &#10037; &#10037;</div>
+                    <div class="card-pattern">
+                        <svg class="card-star" viewBox="0 0 40 40" fill="none">
+                            <polygon points="20,2 24,14 37,14 27,22 30,35 20,27 10,35 13,22 3,14 16,14"
+                                fill="none" stroke="#4a9eff" stroke-width="1.2" opacity="0.9"/>
+                            <circle cx="20" cy="20" r="5" fill="none" stroke="#8b5cf6" stroke-width="0.8" opacity="0.7"/>
+                        </svg>
+                    </div>
+                    <div class="card-deco-bottom">&#10037; &#10037; &#10037;</div>
+                    <div class="card-label">TAROT</div>
+                </div>
+                <div class="card-back">
+                    <div class="card-img" style="background-position: ${card.bgPos}"></div>
+                    <div class="card-name">${card.name}<br>${card.nameTh}</div>
+                    <div class="card-meaning">${card.meaning}</div>
+                </div>
+            </div>
+        `;
+        el.addEventListener('click', () => {
+            if (!el.classList.contains('flipped')) {
+                el.classList.add('flipped');
+            }
+        });
+        container.appendChild(el);
+    });
+}
+
+// ===== EMAILJS INIT =====
+emailjs.init("af0TG9tcyhY7zNXoC");
+
+// ===== BOOKING FORM =====
+function handleBooking(e) {
+    e.preventDefault();
+    const name = document.getElementById('fname').value;
+    const phone = document.getElementById('phone').value;
+    const email = document.getElementById('email').value;
+    const date = document.getElementById('bookDate').value;
+    const time = document.getElementById('bookTime').value;
+    const message = document.getElementById('message').value || '-';
+
+    // Disable button while sending
+    const btn = document.querySelector('.submit-btn');
+    btn.textContent = 'กำลังส่ง...';
+    btn.disabled = true;
+
+    emailjs.send("service_5hg4pg5", "template_9kjmcoj", {
+        from_name: name,
+        phone: phone,
+        email: email,
+        book_date: date,
+        book_time: time,
+        message: message
+    }).then(() => {
+        // Success
+        document.getElementById('bookingSummary').innerHTML =
+            `<strong>${name}</strong> นัดวันที่ ${date} เวลา ${time} น.`;
+        document.getElementById('successModal').classList.add('active');
+        document.getElementById('bookingForm').reset();
+    }).catch((err) => {
+        alert('ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+        console.error('EmailJS Error:', err);
+    }).finally(() => {
+        btn.textContent = 'ส่งข้อมูลนัดดูดวง';
+        btn.disabled = false;
+    });
+}
+
+function closeModal() {
+    document.getElementById('successModal').classList.remove('active');
+}
+
+// ===== PARTICLES =====
+function createParticles() {
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 50; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 4 + 1;
+        const colors = ['#4a9eff', '#8b5cf6', '#ffd54f', '#fff'];
+        p.style.cssText = `
+            width: ${size}px; height: ${size}px;
+            left: ${Math.random() * 100}%;
+            background: ${colors[Math.floor(Math.random() * colors.length)]};
+            animation-duration: ${Math.random() * 8 + 6}s;
+            animation-delay: ${Math.random() * 10}s;
+        `;
+        container.appendChild(p);
+    }
+}
+
+// ===== HERO STARS =====
+function createStars() {
+    const container = document.getElementById('heroStars');
+    const starChars = ['&#10022;', '&#10023;', '&#10024;', '&#11088;'];
+    for (let i = 0; i < 30; i++) {
+        const s = document.createElement('span');
+        s.className = 'star';
+        s.innerHTML = starChars[Math.floor(Math.random() * starChars.length)];
+        s.style.cssText = `
+            left: ${Math.random() * 100}%; top: ${Math.random() * 100}%;
+            font-size: ${Math.random() * 14 + 6}px;
+            animation-delay: ${Math.random() * 3}s;
+            animation-duration: ${Math.random() * 2 + 1.5}s;
+        `;
+        container.appendChild(s);
+    }
+}
+
+// ===== INIT =====
+createParticles();
+createStars();
+shuffleCards();
+
+// Set min date for booking to today
+document.getElementById('bookDate').min = new Date().toISOString().split('T')[0];
+</script>
+
+</body>
+</html>
